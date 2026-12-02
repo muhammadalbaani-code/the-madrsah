@@ -714,18 +714,160 @@ p{color:var(--ink-soft);line-height:1.7;font-size:15px;}
 .book-info p{font-size:13px;}
 
 /* ---- SCHEDULE / TIMETABLE ---- */
-.timetable{margin-top:26px;border-radius:var(--radius);overflow:hidden;border:1px solid rgba(19,32,24,.1);background:#fff;}
-.tt-row{display:grid;grid-template-columns:1.3fr 1.7fr;gap:10px;padding:14px 16px;border-bottom:1px solid rgba(19,32,24,.08);align-items:center;}
-.tt-row:last-child{border-bottom:none;}
-.tt-head{background:var(--emerald-950);color:var(--gold-300);font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;}
-.tt-name{font-weight:600;font-size:14px;}
-.tt-subject{background:var(--parchment-dim);}
-.tt-days{display:flex;flex-wrap:wrap;gap:6px;}
-.tt-days span{background:rgba(28,130,89,.12);color:var(--emerald-700);font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px;}
-.tt-subject .tt-days span{background:rgba(201,162,39,.18);color:var(--brass-700);}
-.tt-note{margin-top:20px;background:var(--parchment-dim);border-radius:var(--radius);padding:20px 22px;}
-.tt-note p{margin-bottom:8px;font-size:13.5px;color:var(--ink-soft);}
-.tt-note p:last-child{margin-bottom:0;}
+  
+/* ---- PROFESSIONAL ACADEMIC SCHEDULE ---- */
+
+.schedule-intro {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 22px;
+  margin-top: 28px;
+  border-radius: 16px;
+  background: var(--emerald-950);
+  color: var(--parchment);
+  border: 1px solid var(--gold-500);
+}
+
+.schedule-intro-icon {
+  font-size: 34px;
+}
+
+.schedule-intro strong {
+  color: var(--gold-300);
+  font-size: 16px;
+}
+
+.schedule-intro p {
+  margin-top: 5px;
+  color: #d1dfd6;
+  font-size: 12px;
+}
+
+.schedule-heading {
+  margin-top: 38px;
+  margin-bottom: 18px;
+}
+
+.schedule-heading > span {
+  display: block;
+  color: var(--brass-700);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.schedule-heading h3 {
+  font-family: 'Fraunces', serif;
+  color: var(--emerald-950);
+  font-size: 23px;
+  margin-bottom: 7px;
+}
+
+.schedule-heading p {
+  color: var(--ink-soft);
+  font-size: 13px;
+}
+
+.schedule-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.schedule-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 16px;
+  border-radius: 14px;
+  background: #fff;
+  border: 1px solid rgba(201,162,39,.35);
+  box-shadow: 0 5px 18px rgba(10,30,20,.05);
+  transition: transform .2s, box-shadow .2s;
+}
+
+.schedule-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 9px 22px rgba(10,30,20,.1);
+}
+
+.schedule-code {
+  flex-shrink: 0;
+  width: 43px;
+  height: 43px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: var(--emerald-950);
+  color: var(--gold-300);
+  font-weight: 800;
+  font-size: 13px;
+}
+
+.schedule-card h4 {
+  color: var(--emerald-950);
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+
+.schedule-card div {
+  min-width: 0;
+  flex: 1;
+}
+
+.schedule-card p {
+  font-size: 11px;
+  color: var(--ink-soft);
+}
+
+.schedule-day {
+  flex-shrink: 0;
+  background: rgba(201,162,39,.16);
+  color: var(--brass-700);
+  padding: 7px 9px;
+  border-radius: 8px;
+  font-size: 9px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.subject-grid .schedule-code {
+  background: var(--gold-500);
+  color: var(--emerald-950);
+}
+
+.schedule-notice {
+  margin-top: 30px;
+  border-left: 4px solid var(--gold-500);
+}
+
+.schedule-notice h3 {
+  color: var(--emerald-950);
+  margin-bottom: 14px;
+}
+
+@media(max-width:640px) {
+  .schedule-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .schedule-card {
+    padding: 14px;
+  }
+
+  .schedule-day {
+    font-size: 8px;
+  }
+
+  .schedule-heading h3 {
+    font-size: 20px;
+  }
+}
+
 
 /* ---- FORMS ---- */
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px;}
@@ -1303,6 +1445,7 @@ body.track-brother .stat-num{color:var(--sky);}
 </div>
 
 <!-- ================= APP SHELL ================= -->
+<!-- ================= APP SHELL ================= -->
 <div id="app">
 
   <header class="topbar">
@@ -1310,17 +1453,27 @@ body.track-brother .stat-num{color:var(--sky);}
       <div class="brand-mark"></div>
       <div class="brand-name">Tadhkiratu Al-Akhirah<small data-lang="en">Academy</small><small data-lang="ar" class="ar">الأكاديمية</small></div>
     </a>
+
     <div class="topbar-actions">
-      <button class="gender-icon" id="sisterIconBtn" aria-label="Sister student portal" title="Student Portal">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="7.5" r="3.6"/><path d="M12 11.1c-3.5 0-6.2 2-6.7 5.6-.1.7.4 1.3 1.1 1.3h11.2c.7 0 1.2-.6 1.1-1.3-.5-3.6-3.2-5.6-6.7-5.6z"/><circle cx="12" cy="7.5" r="1" fill="currentColor" stroke="none" opacity="0"/></svg>
+
+      <button class="gender-icon" id="studentPortalBtn"
+              aria-label="Open Student Portal"
+              title="Student Portal">
+        <svg viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="1.7"
+             stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 9l10-5 10 5-10 5L2 9z"/>
+          <path d="M6 11v5c3.5 3 8.5 3 12 0v-5"/>
+          <path d="M22 9v6"/>
+        </svg>
       </button>
-      <button class="gender-icon" id="brotherIconBtn" aria-label="Brother student portal" title="Student Portal">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="3.4"/><path d="M12 11.6c-3.2 0-5.9 1.9-6.3 5.3-.1.6.4 1.2 1 1.2h10.6c.6 0 1.1-.6 1-1.2-.4-3.4-3.1-5.3-6.3-5.3z"/></svg>
-      </button>
+
       <button class="icon-btn lang-toggle" id="langToggle" aria-label="Switch language">EN</button>
+
       <button class="hamburger" id="hamburgerBtn" aria-label="Open menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
+
     </div>
   </header>
 
@@ -1728,57 +1881,170 @@ body.track-brother .stat-num{color:var(--sky);}
     </section>
 
     <!-- ================= SCHEDULE ================= -->
-    <section class="page" id="page-schedule">
-      <div class="section-wrap">
-        <div class="eyebrow" data-lang="en">Schedule</div>
-        <div class="eyebrow ar" data-lang="ar">الجدول الدراسي</div>
-        <h2 class="anim-bounce-in" data-lang="en">Weekly Timetable</h2>
-        <h2 class="ar" data-lang="ar" dir="rtl">الجدول الأسبوعي</h2>
-        <p data-lang="en">Every ḥalaqah meets several times a week online. Class-specific timings are shared inside each group.</p>
-        <p class="ar" data-lang="ar" dir="rtl">تجتمع كل حلقة عدة مرات أسبوعيًا عبر الإنترنت. تُشارك مواعيد كل حصة داخل مجموعتها الخاصة.</p>
+    
 
-        <div class="timetable">
-          <div class="tt-row tt-head">
-            <div data-lang="en">Ḥalaqah / Class</div><div class="ar" data-lang="ar">الحلقة / الحصة</div>
-            <div data-lang="en">Days</div><div class="ar" data-lang="ar">الأيام</div>
-          </div>
-          <div class="tt-row"><div class="tt-name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="width:15px;height:15px;display:inline;vertical-align:-3px;margin-right:4px"><path d="M4 19.5V5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5a2.5 2.5 0 0 0 0 5H20"/></svg>Halqoh Abu Bakar</div><div class="tt-days"><span>Mon</span><span>Tue</span><span>Wed</span><span>Sat</span></div></div>
-          <div class="tt-row"><div class="tt-name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="width:15px;height:15px;display:inline;vertical-align:-3px;margin-right:4px"><path d="M4 19.5V5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5a2.5 2.5 0 0 0 0 5H20"/></svg>Halqoh Umar</div><div class="tt-days"><span>Tue</span><span>Wed</span><span>Fri</span><span>Sat</span></div></div>
-          <div class="tt-row"><div class="tt-name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="width:15px;height:15px;display:inline;vertical-align:-3px;margin-right:4px"><path d="M4 19.5V5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5a2.5 2.5 0 0 0 0 5H20"/></svg>Halqoh Uthman</div><div class="tt-days"><span>Mon</span><span>Thu</span><span>Fri</span><span>Sat</span></div></div>
-          <div class="tt-row"><div class="tt-name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="width:15px;height:15px;display:inline;vertical-align:-3px;margin-right:4px"><path d="M4 19.5V5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5a2.5 2.5 0 0 0 0 5H20"/></svg>Halqoh Aliy</div><div class="tt-days"><span>Mon</span><span>Tue</span><span>Fri</span><span>Sat</span></div></div>
-          <div class="tt-row"><div class="tt-name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="width:15px;height:15px;display:inline;vertical-align:-3px;margin-right:4px"><path d="M4 19.5V5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5a2.5 2.5 0 0 0 0 5H20"/></svg>Halqoh Hamzah</div><div class="tt-days"><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div></div>
-          <div class="tt-row"><div class="tt-name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="width:15px;height:15px;display:inline;vertical-align:-3px;margin-right:4px"><path d="M4 19.5V5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5a2.5 2.5 0 0 0 0 5H20"/></svg>Halqoh Ibn Abaas</div><div class="tt-days"><span>Mon</span><span>Tue</span><span>Wed</span><span>Fri</span></div></div>
-          <div class="tt-row"><div class="tt-name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="width:15px;height:15px;display:inline;vertical-align:-3px;margin-right:4px"><path d="M4 19.5V5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5a2.5 2.5 0 0 0 0 5H20"/></svg>Halqoh Ibn Umar</div><div class="tt-days"><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div></div>
-          <div class="tt-row tt-subject"><div class="tt-name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="width:15px;height:15px;display:inline;vertical-align:-3px;margin-right:4px"><path d="M4 19.5V5.5A2.5 2.5 0 0 1 6.5 3H16v16.5"/><path d="M8 3v16.5M20 7v13H8.5"/></svg>Hadith</div><div class="tt-days"><span>Saturday</span></div></div>
-          <div class="tt-row tt-subject"><div class="tt-name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="width:15px;height:15px;display:inline;vertical-align:-3px;margin-right:4px"><path d="M4 19.5V5.5A2.5 2.5 0 0 1 6.5 3H16v16.5"/><path d="M8 3v16.5M20 7v13H8.5"/></svg>Mutoon</div><div class="tt-days"><span>Wednesday</span></div></div>
-          <div class="tt-row tt-subject"><div class="tt-name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="width:15px;height:15px;display:inline;vertical-align:-3px;margin-right:4px"><path d="M4 19.5V5.5A2.5 2.5 0 0 1 6.5 3H16v16.5"/><path d="M8 3v16.5M20 7v13H8.5"/></svg>Tafsir</div><div class="tt-days"><span>Sunday</span></div></div>
-        </div>
+<section class="page" id="page-schedule">
+  <div class="section-wrap">
 
-        <div class="tt-note">
-          <div data-lang="en">
-            <p>✔ All classes are held online.</p>
-            <p>✔ Timings for each class will be communicated in the respective groups.</p>
-            <p>✔ Students are expected to be punctual, focused and consistent.</p>
-          </div>
-          <div class="ar" data-lang="ar" dir="rtl">
-            <p>✔ جميع الحصص تُعقد عبر الإنترنت.</p>
-            <p>✔ تُبلَّغ مواعيد كل حصة داخل مجموعتها الخاصة.</p>
-            <p>✔ يُتوقع من الطالب الالتزام بالمواعيد والتركيز والاستمرارية.</p>
-          </div>
-        </div>
+    <div class="eyebrow" data-lang="en">ACADEMIC PROGRAMME</div>
+    <div class="eyebrow ar" data-lang="ar">البرنامج الدراسي</div>
 
-        <div class="quote-banner" style="border-radius:20px;margin-top:30px">
-          <div class="quote-banner-pattern"></div>
-          <div class="quote-banner-inner" style="padding:44px 26px">
-            <div class="quote-mark">"</div>
-            <p class="quote-text font-display" data-lang="en">And remind, for indeed the reminder benefits the believers.</p>
-            <p class="quote-text ar" data-lang="ar" dir="rtl">وَذَكِّرْ فَإِنَّ الذِّكْرَىٰ تَنفَعُ الْمُؤْمِنِينَ</p>
-            <div class="quote-source" data-lang="en">— Qur'an 51:55</div>
-            <div class="quote-source ar" data-lang="ar" dir="rtl">— القرآن ٥١:٥٥</div>
-          </div>
-        </div>
+    <h2 class="anim-bounce-in" data-lang="en">Weekly Class Timetable</h2>
+    <h2 class="ar" data-lang="ar" dir="rtl">الجدول الدراسي الأسبوعي</h2>
+
+    <p data-lang="en">
+      Explore the weekly learning schedule of Tadhkiratu Al-Akhirah Academy.
+      Our classes are conducted online.
+    </p>
+    <p class="ar" data-lang="ar" dir="rtl">
+      تعرف على الجدول الأسبوعي للدروس في أكاديمية تذكرة الآخرة.
+      تُعقد جميع الحصص عبر الإنترنت.
+    </p>
+
+    <div class="schedule-intro">
+      <span class="schedule-intro-icon">📚</span>
+      <div>
+        <strong data-lang="en">A structured path to knowledge</strong>
+        <strong class="ar" data-lang="ar">طريق منظم لطلب العلم</strong>
+        <p data-lang="en">Consistency • Discipline • Excellence</p>
+        <p class="ar" data-lang="ar">الاستمرار • الانضباط • التميز</p>
       </div>
-    </section>
+    </div>
+
+    <!-- HALQOH CLASSES -->
+    <div class="schedule-heading">
+      <span data-lang="en">01 — HALQOH PROGRAMME</span>
+      <span class="ar" data-lang="ar">٠١ — برنامج الحلقات</span>
+      <h3 data-lang="en">Qur'an Halqoh Classes</h3>
+      <h3 class="ar" data-lang="ar" dir="rtl">حلقات القرآن الكريم</h3>
+      <p data-lang="en">All seven Halqoh classes meet from Monday to Friday.</p>
+      <p class="ar" data-lang="ar" dir="rtl">تُعقد الحلقات السبع من يوم الاثنين إلى يوم الجمعة.</p>
+    </div>
+
+    <div class="schedule-grid">
+
+      <div class="schedule-card">
+        <span class="schedule-code">C7</span>
+        <div><h4>Halqoh Abu Bakar</h4><p>Qur'an Halqoh</p></div>
+        <span class="schedule-day">MON – FRI</span>
+      </div>
+
+      <div class="schedule-card">
+        <span class="schedule-code">C6</span>
+        <div><h4>Halqoh Umar</h4><p>Qur'an Halqoh</p></div>
+        <span class="schedule-day">MON – FRI</span>
+      </div>
+
+      <div class="schedule-card">
+        <span class="schedule-code">C5</span>
+        <div><h4>Halqoh Uthman</h4><p>Qur'an Halqoh</p></div>
+        <span class="schedule-day">MON – FRI</span>
+      </div>
+
+      <div class="schedule-card">
+        <span class="schedule-code">C4</span>
+        <div><h4>Halqoh Aliy</h4><p>Qur'an Halqoh</p></div>
+        <span class="schedule-day">MON – FRI</span>
+      </div>
+
+      <div class="schedule-card">
+        <span class="schedule-code">C3</span>
+        <div><h4>Halqoh Hamzah</h4><p>Qur'an Halqoh</p></div>
+        <span class="schedule-day">MON – FRI</span>
+      </div>
+
+      <div class="schedule-card">
+        <span class="schedule-code">C2</span>
+        <div><h4>Halqoh Ibn Abbas</h4><p>Qur'an Halqoh</p></div>
+        <span class="schedule-day">MON – FRI</span>
+      </div>
+
+      <div class="schedule-card">
+        <span class="schedule-code">C1</span>
+        <div><h4>Halqoh Ibn Umar</h4><p>Qur'an Halqoh</p></div>
+        <span class="schedule-day">MON – FRI</span>
+      </div>
+
+    </div>
+
+    <!-- OTHER SUBJECTS -->
+    <div class="schedule-heading">
+      <span data-lang="en">02 — SPECIALISED CLASSES</span>
+      <span class="ar" data-lang="ar">٠٢ — الدروس المتخصصة</span>
+      <h3 data-lang="en">Knowledge & Mutoon Classes</h3>
+      <h3 class="ar" data-lang="ar" dir="rtl">دروس العلوم والمتون</h3>
+      <p data-lang="en">Dedicated weekly sessions for Islamic sciences and foundational texts.</p>
+      <p class="ar" data-lang="ar" dir="rtl">مجالس أسبوعية مخصصة للعلوم الشرعية والمتون العلمية.</p>
+    </div>
+
+    <div class="schedule-grid subject-grid">
+
+      <div class="schedule-card">
+        <span class="schedule-code">M1</span>
+        <div><h4>Mutoon Class 1</h4><p>Foundational Texts</p></div>
+        <span class="schedule-day">SATURDAY</span>
+      </div>
+
+      <div class="schedule-card">
+        <span class="schedule-code">M2</span>
+        <div><h4>Mutoon Class 2</h4><p>Foundational Texts</p></div>
+        <span class="schedule-day">WEDNESDAY</span>
+      </div>
+
+      <div class="schedule-card">
+        <span class="schedule-code">H1</span>
+        <div><h4>Hadith Class 1</h4><p>Hadith Studies</p></div>
+        <span class="schedule-day">SUNDAY</span>
+      </div>
+
+      <div class="schedule-card">
+        <span class="schedule-code">H2</span>
+        <div><h4>Hadith Class 2</h4><p>Hadith Studies</p></div>
+        <span class="schedule-day">SUNDAY</span>
+      </div>
+
+      <div class="schedule-card">
+        <span class="schedule-code">TF</span>
+        <div><h4>Tafsir Class</h4><p>Qur'anic Explanation</p></div>
+        <span class="schedule-day">FRIDAY</span>
+      </div>
+
+      <div class="schedule-card">
+        <span class="schedule-code">TJ</span>
+        <div><h4>Tajwid Class</h4><p>Qur'an Recitation</p></div>
+        <span class="schedule-day">THURSDAY</span>
+      </div>
+
+    </div>
+
+    <!-- IMPORTANT INFORMATION -->
+    <div class="tt-note schedule-notice">
+      <h3 data-lang="en">Important Information</h3>
+      <h3 class="ar" data-lang="ar" dir="rtl">تنبيهات مهمة</h3>
+
+      <p>✓ All classes are conducted online.</p>
+      <p>✓ Exact class timings are communicated in the respective class groups.</p>
+      <p>✓ Students are expected to be punctual, focused and consistent.</p>
+      <p>✓ Students should follow the instructions of their respective teachers.</p>
+    </div>
+
+    <div class="quote-banner" style="border-radius:20px;margin-top:30px">
+      <div class="quote-banner-pattern"></div>
+      <div class="quote-banner-inner" style="padding:44px 26px">
+        <div class="quote-mark">"</div>
+        <p class="quote-text font-display" data-lang="en">
+          And remind, for indeed the reminder benefits the believers.
+        </p>
+        <p class="quote-text ar" data-lang="ar" dir="rtl">
+          وَذَكِّرْ فَإِنَّ الذِّكْرَىٰ تَنفَعُ الْمُؤْمِنِينَ
+        </p>
+        <div class="quote-source" data-lang="en">— Qur'an 51:55</div>
+        <div class="quote-source ar" data-lang="ar" dir="rtl">— القرآن ٥١:٥٥</div>
+      </div>
+    </div>
+
+  </div>
+</section>
 
     <!-- ================= RULES & REGULATIONS ================= -->
     <section class="page" id="page-rules">
@@ -1900,7 +2166,51 @@ body.track-brother .stat-num{color:var(--sky);}
                 <span class="exam-card-subject ar" data-lang="ar" dir="rtl">المؤسس والمدير</span>
                 <h3>Hudhyfah Abdulganiy Oloje</h3>
                 <p class="faculty-meta" data-lang="en"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="display:inline;vertical-align:-2px;width:13px;height:13px;margin-right:2px"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.3"/></svg>Kwara State, Nigeria</p>
-                <p class="faculty-meta ar" data-lang="ar" dir="rtl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="display:inline;vertical-align:-2px;width:13px;height:13px;margin-right:2px"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.3"/></svg>ولاية كوارا، نيجيريا</p>
+                <p class="faculty-meta ar" data-lang="ar" dir="rtl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="display:inline;vertical-align:-2px;width:13px;height:13px;margin-right:2px"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.3"/></svg>ولاية كو<div class="faculty-card reveal">
+  <div class="faculty-card-bar"></div>
+  <div class="faculty-top">
+    <div class="faculty-avatar">YS</div>
+    <div class="faculty-name-row">
+      <span class="exam-card-subject" data-lang="en">Mathematics Student · Educator · Academic Mentor</span>
+      <h3>Yahaya Sa'id Olashile</h3>
+      <p class="faculty-meta" data-lang="en">Kwara State, Nigeria</p>
+    </div>
+  </div>
+
+  <div class="faculty-divider"></div>
+
+  <p class="faculty-bio" data-lang="en">
+    Yahaya Sa'id Olashile is a Mathematics student at the University of Ilorin, an aspiring educator, academic mentor, and student of Islamic knowledge with a strong interest in Mathematics, Arabic language, Qur'an and Sunnah, Islamic studies, education, and personal development.
+  </p>
+
+  <p class="faculty-bio" data-lang="en">
+    With a background and experience spanning both academic and Islamic learning environments, he is passionate about the pursuit of beneficial knowledge, intellectual development, mentorship, and the cultivation of sound character. He believes that education goes beyond the acquisition of information; it involves shaping minds, nurturing values, developing discipline, and preparing individuals to make meaningful contributions to society.
+  </p>
+
+  <p class="faculty-bio" data-lang="en">
+    His passion for teaching and knowledge dissemination is reflected in his experience as a private tutor and his involvement in educational initiatives. He is particularly interested in making complex academic concepts understandable while encouraging students to develop independent thinking, intellectual curiosity, and a genuine appreciation for learning.
+  </p>
+
+  <p class="faculty-bio" data-lang="en">
+    Beyond academics, he is actively involved in student leadership and Islamic-oriented activities through the Association of Muslim Students in Mathematics (AMSS–MSSN), where he contributes to initiatives that promote Islamic values, brotherhood, academic excellence, and the spiritual development of Muslim students.
+  </p>
+
+  <p class="faculty-bio" data-lang="en">
+    His interests also extend to Arabic language, Islamic scholarship, Qur'anic studies, Prophetic traditions, mentorship, educational administration, and youth development. As an entrepreneur, he is equally interested in building meaningful ventures and exploring opportunities that promote creativity, service, and personal growth.
+  </p>
+
+  <p class="faculty-bio" data-lang="en">
+    He aspires to become a well-rounded scholar, educator, and leader whose contributions transcend the classroom, positively influencing individuals, institutions, and society through knowledge, character, service, and purposeful leadership.
+  </p>
+
+  <p class="faculty-quote" data-lang="en">
+    Guiding Principle: Seeking beneficial knowledge, practising what is learned, sharing what benefits, and striving for excellence with sincerity in the service of Allah.
+  </p>
+
+  <p class="faculty-tags" data-lang="en">
+    Areas of Focus: Mathematics • Education and Tutoring • Arabic Language • Qur'an and Sunnah • Islamic Studies • Academic Mentorship • Student Leadership • Educational Development • Entrepreneurship • Youth Development
+  </p>
+                </div>ارا، نيجيريا</p>
               </div>
             </div>
             <div class="faculty-divider"></div>
@@ -1909,25 +2219,6 @@ body.track-brother .stat-num{color:var(--sky);}
             <button class="btn btn-outline ripple founder-read-btn" style="margin-top:10px" data-lang="ar" dir="rtl">اقرأ قصته كاملة <span class="btn-arrow">←</span></button>
           </div>
 
-          <div class="faculty-card reveal">
-            <div class="faculty-card-bar"></div>
-            <div class="faculty-top">
-              <div class="faculty-avatar">YS</div>
-              <div class="faculty-name-row">
-                <span class="exam-card-subject" data-lang="en">Management · Qur'an Teacher</span>
-                <span class="exam-card-subject ar" data-lang="ar" dir="rtl">الإدارة · معلم القرآن</span>
-                <h3>Yahaya Sa'id</h3>
-                <p class="faculty-meta" data-lang="en"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="display:inline;vertical-align:-2px;width:13px;height:13px;margin-right:2px"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.3"/></svg>Kwara State, Nigeria</p>
-                <p class="faculty-meta ar" data-lang="ar" dir="rtl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="display:inline;vertical-align:-2px;width:13px;height:13px;margin-right:2px"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.3"/></svg>ولاية كوارا، نيجيريا</p>
-              </div>
-            </div>
-            <div class="faculty-divider"></div>
-            <p class="faculty-bio" data-lang="en">I am a Mathematics student, tutor, academic mentor, memoriser of the Qur'an, and Islamic knowledge enthusiast passionate about learning, teaching, and making a positive impact.</p>
-            <p class="faculty-bio" data-lang="en">My interests cut across Mathematics, Data Analysis, Islamic Studies, Qur'an and Sunnah, Arabic, and education. I enjoy simplifying complex ideas and helping others understand what they learn.</p>
-            <p class="faculty-bio" data-lang="en">Beyond academics, I am committed to seeking beneficial Islamic knowledge, improving my understanding of the Qur'an and Sunnah, and sharing beneficial reminders with others.</p>
-            <p class="faculty-tags" data-lang="en">Mathematics&nbsp;•&nbsp;Data Analysis&nbsp;•&nbsp;Islamic Knowledge&nbsp;•&nbsp;Arabic&nbsp;•&nbsp;Tutoring&nbsp;•&nbsp;Academic Mentorship</p>
-            <p class="faculty-quote" data-lang="en">Seeking knowledge, sharing knowledge, and striving for excellence — for the sake of Allah.</p>
-          </div>
 
           <div class="faculty-card reveal">
             <div class="faculty-card-bar"></div>
@@ -1962,26 +2253,43 @@ body.track-brother .stat-num{color:var(--sky);}
             <p class="faculty-bio" data-lang="en">A graduate of Nah'jatul Athāriyah Institute for Tahfiz, still a student of Darul Hijrah Institute for Arabiyah. He is a tutor, a student of the Qur'an, and a lifelong seeker of knowledge.</p>
             <p class="faculty-bio" data-lang="en">His passion lies in Qur'anic studies, Arabic, and Islamic education. He believes knowledge is light, and his mission is to learn, teach, and serve in a way that benefits people and pleases Allah.</p>
           </div>
+<div class="faculty-card reveal">
+  <div class="faculty-card-bar"></div>
+  <div class="faculty-top">
+    <div class="faculty-avatar" style="background:linear-gradient(135deg,#c9a227,#a3791a)">AS</div>
+    <div class="faculty-name-row">
+      <span class="exam-card-subject" data-lang="en">Management Team · Arabic Language Tutor · Mutoon Instructor</span>
+      <h3>Abdulgofar Mashood Ayomide (Abu Sufyan)</h3>
+      <p class="faculty-meta" data-lang="en">Kwara State, Nigeria</p>
+    </div>
+  </div>
 
-          <div class="faculty-card reveal">
-            <div class="faculty-card-bar"></div>
-            <div class="faculty-top">
-              <div class="faculty-avatar" style="background:linear-gradient(135deg,#c9a227,#a3791a)">MA</div>
-              <div class="faculty-name-row">
-                <span class="exam-card-subject" data-lang="en">Management · Tutor</span>
-                <span class="exam-card-subject ar" data-lang="ar" dir="rtl">الإدارة · معلم</span>
-                <h3>Mashood Abdulgafar Ayomide</h3>
-                <p class="faculty-meta" data-lang="en"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="display:inline;vertical-align:-2px;width:13px;height:13px;margin-right:2px"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.3"/></svg>Kwara State, Nigeria</p>
-                <p class="faculty-meta ar" data-lang="ar" dir="rtl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="display:inline;vertical-align:-2px;width:13px;height:13px;margin-right:2px"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.3"/></svg>ولاية كوارا، نيجيريا</p>
-              </div>
-            </div>
-            <div class="faculty-divider"></div>
-            <p class="faculty-bio" data-lang="en">A graduate of Al-Istiqomah Madrasah and Secondary School, a tutor, educator, and passionate seeker of beneficial knowledge. His educational journey has given him a strong foundation in both Islamic and Western studies, with particular interests in the Qur'an and Sunnah, Arabic language, Islamic studies, and education.</p>
-            <p class="faculty-bio" data-lang="en">He is passionate about learning, teaching, and helping others grow in knowledge. Known for his calm nature, willingness to learn, and commitment to self-development, he strives to make beneficial knowledge accessible and meaningful to those around him.</p>
-            <p class="faculty-bio" data-lang="en">As one of the management of Tadhkiratul Aakhirah Academy, he is committed to serving through teaching, encouraging young Muslims, and contributing to an environment where knowledge, good character, and devotion to Allah are nurtured.</p>
-            <p class="faculty-tags" data-lang="en">Qur'an &amp; Sunnah&nbsp;•&nbsp;Arabic&nbsp;•&nbsp;Islamic Studies&nbsp;•&nbsp;Education&nbsp;•&nbsp;Tutoring&nbsp;•&nbsp;Mentorship</p>
-            <p class="faculty-quote" data-lang="en">Seeking beneficial knowledge, sharing what benefits, and striving for excellence in the service of Allah.</p>
-          </div>
+  <div class="faculty-divider"></div>
+
+  <p class="faculty-bio" data-lang="en">
+    Abdulgofar Ayomide, professionally known as Abu Sufyan, is an educator, Arabic language tutor, and student of Islamic knowledge with a deep interest in the Qur’an, Sunnah, Arabic language, Islamic studies, and educational development. A student of the University of Ilorin and alumnus of Al-Istiqomah Madrasah School, under the leadership and guidance of his esteemed Mudir Prof. Abdulhameed Akorede Agbarigidoma, he has a background in both Islamic and Western education and remains committed to the pursuit, teaching, and dissemination of beneficial knowledge.
+  </p>
+
+  <p class="faculty-bio" data-lang="en">
+    With a passion for teaching and mentorship, he seeks to nurture understanding, discipline, sound character, and a genuine love for learning among students. His educational philosophy is founded upon the conviction that knowledge is a responsibility—one that requires sincerity, continuous learning, sound methodology, and practical application.
+  </p>
+
+  <p class="faculty-bio" data-lang="en">
+    He serves as a member of the Management Team of Tadhkiratul Aakhirah Academy, contributing to educational coordination, institutional development, supervision, and the advancement of its learning objectives. He also serves as a Mutoon Instructor, facilitating the study of foundational Islamic texts and encouraging students to approach the pursuit of knowledge with consistency, attentiveness, and sound understanding.
+  </p>
+
+  <p class="faculty-bio" data-lang="en">
+    His interests extend to Qur’anic studies, Prophetic traditions, Arabic language and literature, Islamic scholarship, educational leadership, mentorship, and youth development. He aspires to contribute meaningfully to the development of individuals and institutions through education, service, and principled leadership.
+  </p>
+
+  <p class="faculty-quote" data-lang="en">
+    Guiding Principle: Seeking beneficial knowledge, sharing what benefits, and striving for excellence in the service of Allah.
+  </p>
+
+  <p class="faculty-tags" data-lang="en">
+    Areas of Focus: Qur’an and Sunnah • Arabic Language • Islamic Studies • Educational Leadership • Academic Coordination • Student Development • Mentorship
+  </p>
+</div>
 
           <div class="faculty-card reveal">
             <div class="faculty-card-bar"></div>
@@ -2165,9 +2473,6 @@ body.track-brother .stat-num{color:var(--sky);}
   </p>
   <p class="faculty-bio" data-lang="en">
     Currently studying at Al-Istiqomah Madrasah, Biliqees also teaches both Western and Islamic education, believing that teaching goes beyond sharing knowledge to shaping character and positively impacting lives.
-  </p>
-  <p class="faculty-bio" data-lang="en">
-    Biliqees is also the CEO of Alujain Emporium, which offers liquid soap, hijabs, socks, gloves, kitchen utensils, and other household essentials. Her interests include learning, teaching, entrepreneurship, and personal development.
   </p>
 </div>
 
@@ -2506,21 +2811,26 @@ body.track-brother .stat-num{color:var(--sky);}
 
       <div class="field full">
         <label>Halqah / Class</label>
-        <select name="Halqoh" id="attendanceHalqoh" required>
-          <option value="">Select your class</option>
+   <select name="Halqoh" id="attendanceHalqoh" required>
+  <option value="">Select your class</option>
 
-          <option value="Halqoh Aliy" data-wa="2348081184587">Halqoh Aliy</option>
-          <option value="Halqoh Uthman" data-wa="2348081184587">Halqoh Uthman</option>
-          <option value="Halqoh Abu Bakar" data-wa="2348081184587">Halqoh Abu Bakar</option>
+  <!-- GROUP 1 -->
+  <option value="Halqoh Aliy" data-wa="2348136315444">Halqoh Aliy</option>
+  <option value="Halqoh Uthman" data-wa="2348081184587">Halqoh Uthman</option>
+  <option value="Halqoh Abu Bakar" data-wa="2348136315444">Halqoh Abu Bakar</option>
 
-          <option value="Halqoh Ibn Abbas" data-wa="2349134520324">Halqoh Ibn Abbas</option>
-          <option value="Halqoh Hamzah" data-wa="2349134520324">Halqoh Hamzah</option>
-          <option value="Halqoh Umar" data-wa="2349134520324">Halqoh Umar</option>
+  <!-- GROUP 2 -->
+  <option value="Halqoh Ibn Abbas" data-wa="2349134520324">Halqoh Ibn Abbas</option>
+  <option value="Halqoh Hamzah" data-wa="2347063699428">Halqoh Hamzah</option>
+  <option value="Halqoh Umar" data-wa="2347063699428">Halqoh Umar</option>
 
-          <option value="Hadith Class" data-wa="2348020688973">Hadith Class</option>
-          <option value="Mutoon Class" data-wa="2348020688973">Mutoon Class</option>
-          <option value="Arabic Class" data-wa="2348020688973">Arabic Class</option>
-        </select>
+  <!-- OTHER CLASSES -->
+  <option value="Hadith Class" data-wa="2347076151716">Hadith Class</option>
+  <option value="Mutoon Class" data-wa="2348020688973">Mutoon Class</option>
+  <option value="Tajweed Class" data-wa="2347047239462">Tajweed Class</option>
+  <option value="Tafseer Class" data-wa="2348081184587">Tafseer Class</option>
+  <option value="Arabic Class" data-wa="2348020688973">Arabic Class</option>
+   </select>
       </div>
 
       <div class="field full">
@@ -2663,6 +2973,7 @@ body.track-brother .stat-num{color:var(--sky);}
 
   </form>
   </div>
+    </section>
 
     <!-- ================= APPLY / REGISTRATION ================= -->
     <section class="page" id="page-apply">
@@ -2990,14 +3301,16 @@ var HUB_PASSWORD = "Tadhkiratupass1";
   });
 
   // ---------- Gender icons -> Student Portal ----------
-  ['sisterIconBtn','brotherIconBtn'].forEach(function(id){
-    var el = document.getElementById(id);
-    if(el){
-      el.addEventListener('click', function(){
-        goTo('classroom','portal');
-      });
-    }
+  
+// ---------- Student Portal Icon ----------
+var studentPortalBtn = document.getElementById('studentPortalBtn');
+
+if(studentPortalBtn){
+  studentPortalBtn.addEventListener('click', function(){
+    goTo('classroom','portal');
   });
+}
+
 
   // ---------- SPA page switching ----------
   function goTo(pageId, tab){
@@ -3100,7 +3413,55 @@ if(portalAttendanceBtn){
     'TAA26-037':'Saadudeen Ameenah','TAA26-038':'Abdul-Gafar Olaniyan','TAA26-039':'Abdulkareem Ameeroh Babaita',
     'TAA26-040':'Zainab Sahban Ibrahim','TAA26-041':'Zainab Bolanle','TAA26-042':'Murtadoh Juwairiyah Olugbon',
     'TAA26-043':'Al-Ameen Ahmad','TAA26-044':"Sa'adah Abdullateef Motuunrayo",'TAA26-045':'Abdulroheem Mutiat Omonike',
-    'TAA26-046':'Yunus Rodiyah','TAA26-047':'Sofiyyah Abdulrahman Alalubosa','TAA26-048':'Abdulrazaq Maryam'
+    'TAA26-046':'Yunus Rodiyah',
+'TAA26-047':'Sofiyyah Abdulrahman Alalubosa',
+'TAA26-048':'Abdulrazaq Maryam',
+
+// =========================
+// 2027 SESSION
+// =========================
+
+'TAA27-001':'Khadeejah Aderounmu',
+'TAA27-002':'Zaynab Hassan Motunrayo',
+'TAA27-003':'Oyeniyi Aishat Oyinkansola',
+'TAA27-004':'Nafisat Abdullah',
+'TAA27-005':'Nafeesah Abdul Kareem',
+'TAA27-006':'Summayyah Akinyele',
+'TAA27-007':'Aolat Opeyemi Yusuf',
+'TAA27-008':'Bello Aishah',
+'TAA27-009':'Abdulrasheed Baliqees Oriyomi',
+'TAA27-010':'Abdul Fatai Abdul Malik',
+'TAA27-011':"Rodiah Sa'ad",
+'TAA27-012':'Abdul Gafar Maryam Adeola',
+'TAA27-013':'Anwo Muheenat Adenike',
+'TAA27-014':"Samee'ah Abdul Fatai",
+'TAA27-015':'Mutmainat Modupeoluwa Zakariyah',
+'TAA27-016':'Jimoh Fatimah Omowumi',
+'TAA27-017':'Aminat Ridwanullahi Al-Ameen',
+'TAA27-018':'Salman Khadijat',
+'TAA27-019':'Aisha Qomorudeen Adebayo',
+'TAA27-020':'Rofiat Folasewa Afolabi',
+'TAA27-021':'Abdul Rasheed Rizqiyyah',
+'TAA27-022':'Ibrahim Tijani Rihanatu',
+'TAA27-023':'Afolabi Abdul Lateef',
+'TAA27-024':'Bello Shukroh Opeyemi',
+'TAA27-025':'Abdulfataah Aisha Damilola',
+'TAA27-026':'Oseni Khadijat Oluwagbohunmi',
+'TAA27-027':'Aisha Murtadha',
+'TAA27-028':'Abdulhakeem Ipaye Muslimah Oyinlola',
+'TAA27-029':'Abdul Rahman Olatunji',
+'TAA27-030':'Uswat Babatunde Oluwabukola',
+'TAA27-031':'Salaudeen Sherifah',
+'TAA27-032':'Abdulmumeen Hawa',
+'TAA27-033':'Aisha Adisa',
+'TAA27-034':'Abdulazeez Hikmah Doyinsola',
+'TAA27-035':'Ismail Mariam Ibukun',
+'TAA27-036':'Olafunmise Baliqees',
+'TAA27-037':'Balogun Abdulafeez',
+'TAA27-038':'Alli Aliyyah'
+    'TAA27-038':'Alli Aliyyah',
+'TAA27-039':'Maryam Nurudeen Olagoke'
+};
   };
   var STUDENT_DETAILS = {
 

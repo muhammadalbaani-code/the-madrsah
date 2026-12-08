@@ -3565,70 +3565,336 @@ if(portalAttendanceBtn){
 
 };
 
-  var portalLoginForm = document.getElementById('portalLoginForm');
-  var portalLoginBox = document.getElementById('portalLogin');
-  var portalProfileBox = document.getElementById('portalProfile');
-  if(portalLoginForm){
-  portalLoginForm.addEventListener('submit', function(e){
+var portalLoginForm = document.getElementById('portalLoginForm');
+var portalLoginBox = document.getElementById('portalLogin');
+var portalProfileBox = document.getElementById('portalProfile');
+
+var TAA_SUPABASE_URL = 'https://lokpngvjjkvaekygdgxo.supabase.co';
+var TAA_SUPABASE_KEY = 'sb_publishable_CFgnf8VCUp7WIRbXuxhjFA_HkmAUkp';
+
+var taaClient = null;
+var taaOtpSent = false;
+var taaOtpBusy = false;
+
+function taaLoadSupabase() {
+  if (window.supabase) {
+    return Promise.resolve();
+  }
+
+  return new Promise(function(resolve, reject) {
+    var script = document.createElement('script');
+    script.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0';
+    script.onload = resolve;
+    script.onerror = function() {
+      reject(new Error('Could not load Supabase.'));
+    };
+    document.head.appendChild(script);
+  });
+}
+
+function taaGetClient() {
+  if (taaClient) return Promise.resolve(taaClient);
+
+  return taaLoadSupabase().then(function() {
+    taaClient = window.supabase.createClient(
+      TAA_SUPABASE_URL,
+      TAA_SUPABASE_KEY,
+      {
+        auth: {
+          persistSession: true,
+          autoRefreshToken: true,
+          detectSessionInUrl: false
+        }
+      }
+    );
+
+    return taaClient;
+  });
+}
+
+function taaShowError(message) {
+  var en = document.getElementById('portalError');
+  var ar = document.getElementById('portalErrorAr');
+
+  if (en) {
+    en.textContent = message;
+    en.classList.add('show');
+  }
+
+  if (ar) ar.classList.add('show');
+}
+
+function taaClearError() {
+  var en = document.getElementById('portalError');
+  var ar = document.getElementById('portalErrorAr');
+
+  if (en) en.classList.remove('show');
+  if (ar) ar.classList.remove('show');
+}
+
+function taaSetButtonText(text) {
+  var buttons = portalLoginForm.querySelectorAll('button[type="submit"]');
+  buttons.forEach(function(button) {
+    button.textContent = text;
+  });
+}
+
+function taaPrepareOtpPanel() {
+  var panel = document.getElementById('taaOtpPanel');
+  if (panel) return panel;
+
+  panel = document.createElement('div');
+  panel.id = 'taaOtpPanel';
+  panel.style.marginTop = '15px';
+
+  panel.innerHTML = `
+    <label for="taaOtpInput">Email verification code</label>
+    <input id="taaOtpInput"
+      type="text"
+      inputmode="numeric"
+      autocomplete="one-time-code"
+      maxlength="8"
+      placeholder="Enter the code sent to your Gmail">
+
+    <button type="button" id="taaResendOtp"
+      class="btn btn-gold btn-wide"
+      style="margin-top:10px">
+      Resend code
+    </button>
+  `;
+
+  var submitButton = portalLoginForm.querySelector('button[type="submit"]');
+  portalLoginForm.insertBefore(panel, submitButton);
+  panel.style.display = 'none';
+
+  document.getElementById('taaResendOtp').addEventListener('click', function() {
+    taaRequestOtp(true);
+  });
+
+  return panel;
+}
+
+var taaOtpPanel = portalLoginForm
+  ? taaPrepareOtpPanel()
+  : null;
+
+function taaRequestOtp(isResend) {
+  if (taaOtpBusy) return;
+
+  taaOtpBusy = true;
+  taaClearError();
+
+  var raw = document.getElementById('portalIdInput')
+    .value.trim().toUpperCase().replace(/\s+/g, '');
+
+  var surname = document.getElementById('portalSurnameInput')
+    .value.trim();
+
+  var email = document.getElementById('portalEmailInput')
+    .value.trim().toLowerCase();
+
+  if (!raw || !surname ||
+      !/^[a-zA-Z0-9._%+-]+@gmail\.com$/.test(email)) {
+    taaShowError('Enter your Student ID, surname and registered Gmail address.');
+    taaOtpBusy = false;
+    return;
+  }
+
+  taaSetButtonText('Sending code...');
+
+  fetch(TAA_SUPABASE_URL + '/functions/v1/request-student-otp', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'apikey': TAA_SUPABASE_KEY
+    },
+    body: JSON.stringify({
+      student_id: raw,
+      surname: surname,
+      email: email
+    })
+  })
+  .then(function(response) {
+    return response.json().then(function(data) {
+      if (!response.ok) {
+        throw new Error(data.message || 'Unable to send verification code.');
+      }
+      return data;
+    });
+  })
+  .then(function() {
+    taaOtpSent = true;
+    taaOtpPanel.style.display = 'block';
+
+    document.getElementById('portalIdInput').readOnly = true;
+    document.getElementById('portalSurnameInput').readOnly = true;
+    document.getElementById('portalEmailInput').readOnly = true;
+
+    taaSetButtonText('Verify code');
+
+    if (!isResend) {
+      alert('Verification code sent. Check your Gmail inbox.');
+    }
+  })
+  .catch(function(error) {
+    taaShowError(error.message || 'Unable to send code. Please try again.');
+    taaSetButtonText('Login');
+  })
+  .finally(function() {
+    taaOtpBusy = false;
+  });
+}
+
+function taaVerifyOtp() {
+  if (taaOtpBusy) return;
+
+  taaOtpBusy = true;
+  taaClearError();
+  taaSetButtonText('Verifying...');
+
+  var email = document.getElementById('portalEmailInput')
+    .value.trim().toLowerCase();
+
+  var raw = document.getElementById('portalIdInput')
+    .value.trim().toUpperCase().replace(/\s+/g, '');
+
+  var surname = document.getElementById('portalSurnameInput')
+    .value.trim();
+
+  var token = document.getElementById('taaOtpInput').value.trim();
+
+  if (!token) {
+    taaShowError('Enter the verification code.');
+    taaSetButtonText('Verify code');
+    taaOtpBusy = false;
+    return;
+  }
+
+  taaGetClient()
+  .then(function() {
+    return taaClient.auth.verifyOtp({
+      email: email,
+      token: token,
+      type: 'email'
+    });
+  })
+  .then(function(result) {
+    if (result.error) throw result.error;
+
+    return taaClient.functions.invoke('link-student-account', {
+      body: {
+        student_id: raw,
+        surname: surname
+      }
+    });
+  })
+  .then(function(result) {
+    if (result.error) throw result.error;
+
+    var data = result.data;
+
+    if (!data || !data.ok) {
+      throw new Error(
+        data && data.message
+          ? data.message
+          : 'Student account could not be linked.'
+      );
+    }
+
+    var name = data.full_name || STUDENT_ROSTER[raw];
+
+    if (!name) {
+      throw new Error('Student profile could not be found.');
+    }
+
+    var details = STUDENT_DETAILS[raw] || {};
+
+    currentLoggedInStudent = {
+      id: raw,
+      name: name,
+      age: details.age || '—',
+      state: details.state || '—',
+      phone: details.phone || '—'
+    };
+
+    document.getElementById('portalName').textContent = name;
+    document.getElementById('portalAge').textContent = currentLoggedInStudent.age;
+    document.getElementById('portalState').textContent = currentLoggedInStudent.state;
+    document.getElementById('portalPhone').textContent = currentLoggedInStudent.phone;
+    document.getElementById('portalIdValue').textContent = raw;
+    document.getElementById('portalFullName').textContent = name;
+
+    document.getElementById('attendanceStudentName').value = name;
+    document.getElementById('attendanceStudentId').value = raw;
+
+    portalLoginBox.style.display = 'none';
+    portalProfileBox.style.display = 'block';
+  })
+  .catch(function(error) {
+    taaShowError(error.message || 'Verification failed. Please try again.');
+    taaSetButtonText('Verify code');
+  })
+  .finally(function() {
+    taaOtpBusy = false;
+  });
+}
+
+if (portalLoginForm) {
+  portalLoginForm.addEventListener('submit', function(e) {
     e.preventDefault();
 
-    var idInput = document.getElementById('portalIdInput');
-    var surnameInput = document.getElementById('portalSurnameInput');
-    var emailInput = document.getElementById('portalEmailInput');
-
-    var raw = idInput.value.trim().toUpperCase().replace(/\s+/g,'');
-    var surname = surnameInput.value.trim().toLowerCase();
-    var email = emailInput.value.trim().toLowerCase();
-
-    var name = STUDENT_ROSTER[raw];
-
-    var errEn = document.getElementById('portalError');
-    var errAr = document.getElementById('portalErrorAr');
-
-    var registeredSurname = name
-      ? name.trim().split(/\s+/).pop().toLowerCase()
-      : '';
-
-    var validGmail = /^[a-zA-Z0-9._%+-]+@gmail\.com$/.test(email);
-
-    if(name && surname === registeredSurname && validGmail){
-
-      errEn.classList.remove('show');
-      errAr.classList.remove('show');
-
-  
-currentLoggedInStudent = {
-  id: raw,
-  name: name,
-  age: STUDENT_DETAILS[raw]?.age || '—',
-  state: STUDENT_DETAILS[raw]?.state || '—'
-};
-
-document.getElementById('portalName').textContent = name;
-      document.getElementById('portalAge').textContent =
-  currentLoggedInStudent.age || '—';
-
-document.getElementById('portalState').textContent =
-  currentLoggedInStudent.state || '—';
-document.getElementById('portalIdValue').textContent = raw;
-document.getElementById('portalFullName').textContent = name;
-
-document.getElementById('attendanceStudentName').value = name;
-document.getElementById('attendanceStudentId').value = raw;
-
-portalLoginBox.style.display = 'none';
-portalProfileBox.style.display = 'block';
+    if (taaOtpSent) {
+      taaVerifyOtp();
     } else {
-
-      errEn.classList.add('show');
-      errAr.classList.add('show');
-
-      portalLoginBox.classList.remove('shake');
-      void portalLoginBox.offsetWidth;
-      portalLoginBox.classList.add('shake');
+      taaRequestOtp(false);
     }
   });
-  }
+}
+
+// ---------- Student logout ----------
+var portalLogoutBtn = document.getElementById('portalLogoutBtn');
+
+if (portalLogoutBtn) {
+  portalLogoutBtn.addEventListener('click', function() {
+    var finishLogout = function() {
+      currentLoggedInStudent = null;
+
+      document.getElementById('portalAge').textContent = '—';
+      document.getElementById('portalState').textContent = '—';
+      document.getElementById('portalPhone').textContent = '—';
+
+      portalProfileBox.style.display = 'none';
+      portalLoginBox.style.display = 'block';
+
+      portalLoginForm.reset();
+
+      taaOtpSent = false;
+      taaOtpPanel.style.display = 'none';
+
+      document.getElementById('portalIdInput').readOnly = false;
+      document.getElementById('portalSurnameInput').readOnly = false;
+      document.getElementById('portalEmailInput').readOnly = false;
+
+      taaSetButtonText('Login');
+      taaClearError();
+
+      document.getElementById('attendanceStudentName').value = '';
+      document.getElementById('attendanceStudentId').value = '';
+
+      var attendanceForm = document.querySelector('.attendance-form');
+      if (attendanceForm) attendanceForm.reset();
+
+      setTab('portal');
+    };
+
+    if (taaClient) {
+      taaClient.auth.signOut().finally(finishLogout);
+    } else {
+      finishLogout();
+    }
+  });
+}
+
 
   // ---------- Hero parallax ----------
   // ---------- Student logout ----------
